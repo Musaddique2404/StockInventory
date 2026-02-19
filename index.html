@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#d97706">
+  <title>Musaddique's - Inventory Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div>
+      <div class="logo-mark">Musaddique's</div>
+      <div class="logo-title">StockControl</div>
+    </div>
+    <div id="mobile-page-indicator" class="mobile-page-badge"></div>
+  </header>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">Musaddique's</div>
+        <div class="logo-title">StockControl</div>
+        <div class="logo-desc">Inventory System</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Navigation</div>
+        <button class="nav-btn active" data-page="dashboard">
+          <span class="nav-icon">◈</span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-page="inventory">
+          <span class="nav-icon">▦</span>
+          <span class="nav-text">Inventory</span>
+        </button>
+        <button class="nav-btn" data-page="sales">
+          <span class="nav-icon">↯</span>
+          <span class="nav-text">Sales</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-item">
+          <div class="sidebar-footer-icon">📊</div>
+          <div class="sidebar-footer-text">
+            <div class="sidebar-footer-label">Total Items</div>
+            <div class="sidebar-footer-value" id="sidebar-product-count">0 Products</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Dashboard Page -->
+      <div id="dashboard-page" class="page" style="display: block;"></div>
+
+      <!-- Inventory Page -->
+      <div id="inventory-page" class="page" style="display: none;">
+        <!-- Static shell — only the table body is re-rendered on search -->
+        <div class="page-header">
+          <div class="page-title">Inventory</div>
+          <div class="page-sub" id="inventory-sub">PRODUCT_DATABASE // 0 items</div>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="inventory-search" placeholder="Search products..." autocomplete="off">
+          </div>
+          <button class="btn btn-amber" onclick="showModal(productFormHTML()); return false;">+ Add Product</button>
+        </div>
+        <div class="card" style="padding: 0;">
+          <div class="table-wrap">
+            <table id="inventory-table">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Quantity</th>
+                  <th>Buying Price</th>
+                  <th>Selling Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales Page -->
+      <div id="sales-page" class="page" style="display: none;"></div>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bottom-nav-btn active" data-page="dashboard">
+        <span class="bnav-icon">◈</span>
+        <span class="bnav-label">Dashboard</span>
+      </button>
+      <button class="bottom-nav-btn" data-page="inventory">
+        <span class="bnav-icon">▦</span>
+        <span class="bnav-label">Inventory</span>
+      </button>
+      <button class="bottom-nav-btn" data-page="sales">
+        <span class="bnav-icon">↯</span>
+        <span class="bnav-label">Sales</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-area" class="toast-area"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
